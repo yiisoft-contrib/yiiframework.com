@@ -81,6 +81,7 @@ parameters:
 
         aliases:
             '@app': .
+            '@vendor': vendor
 
     ignoreErrors:
         - '#Unsafe usage of new static\(\).#'

@@ -73,7 +73,7 @@
         "codeception/module-asserts": "^3.0",
         "codeception/module-filesystem": "^3.0",
         "codeception/module-yii2": "^2.0",
-        "mspirkov/yii2-phpstan": "^0.16",
+        "mspirkov/yii2-phpstan": "^0.20",
         "phpstan/phpstan": "^2.3",
         "yiisoft/yii2-debug": "~2.1.0",
         "yiisoft/yii2-faker": "~2.0.0",

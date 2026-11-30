@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8dff7aa0e32f83176b77b869df7f663c",
+    "content-hash": "c990cd4deb114a71bc06681ac08bf1a5",
     "packages": [
         {
             "name": "2amigos/yii2-selectize-widget",
@@ -6907,16 +6907,16 @@
         },
         {
             "name": "mspirkov/yii2-phpstan",
-            "version": "0.16.1",
+            "version": "0.20.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mspirkov/yii2-phpstan.git",
-                "reference": "83bd600c2b7745b63dec1e292dc6205dcfa2e044"
+                "reference": "93b9e179e75353687982bfdf4aa152921bbef440"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mspirkov/yii2-phpstan/zipball/83bd600c2b7745b63dec1e292dc6205dcfa2e044",
-                "reference": "83bd600c2b7745b63dec1e292dc6205dcfa2e044",
+                "url": "https://api.github.com/repos/mspirkov/yii2-phpstan/zipball/93b9e179e75353687982bfdf4aa152921bbef440",
+                "reference": "93b9e179e75353687982bfdf4aa152921bbef440",
                 "shasum": ""
             },
             "require": {
@@ -6978,9 +6978,9 @@
             ],
             "support": {
                 "issues": "https://github.com/mspirkov/yii2-phpstan/issues",
-                "source": "https://github.com/mspirkov/yii2-phpstan/tree/0.16.1"
+                "source": "https://github.com/mspirkov/yii2-phpstan/tree/0.20.0"
             },
-            "time": "2026-10-25T09:37:09+00:00"
+            "time": "2026-11-30T09:24:11+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -10197,7 +10197,7 @@
         "ext-zend-opcache": "*",
         "ext-zip": "*"
     },
-    "platform-dev": [],
+    "platform-dev": {},
     "platform-overrides": {
         "php": "8.5"
     },
