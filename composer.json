@@ -10,10 +10,13 @@
     "license": "BSD-3-Clause",
     "minimum-stability": "stable",
     "scripts": {
-        "phpstan": "./vendor/bin/phpstan"
+        "phpstan": [
+            "./vendor/bin/codecept build @no_additional_args",
+            "./vendor/bin/phpstan"
+        ]
     },
     "scripts-descriptions": {
-        "phpstan": "Run vendor/bin/codecept build to generate test actors before running PHPStan."
+        "phpstan": "Generate Codeception test actors and run PHPStan."
     },
     "require": {
         "php": "^8.5",
@@ -57,7 +60,7 @@
         "symfony/http-client": "^8.1",
         "yetanotherape/diff-match-patch": "^1.1",
         "yiisoft/yii2": "~2.0.44",
-        "yiisoft/yii2-apidoc": "~3.0.8",
+        "yiisoft/yii2-apidoc": "~4.0.2",
         "yiisoft/yii2-authclient": "~2.2.0",
         "yiisoft/yii2-bootstrap": "~2.0.6",
         "yiisoft/yii2-elasticsearch": "~2.1.0",
