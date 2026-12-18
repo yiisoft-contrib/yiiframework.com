@@ -1,6 +1,7 @@
 <?php
 
 use app\commands\ApiController;
+use yii\console\ExitCode;
 use yii\helpers\FileHelper;
 
 class ApiControllerTest extends \PHPUnit\Framework\TestCase
@@ -30,6 +31,7 @@ class ApiControllerTest extends \PHPUnit\Framework\TestCase
                 {
                     call_user_func($this->onGenerate);
                     file_put_contents($targetDir . '/types.json', '[]');
+                    return ExitCode::OK;
                 }
 
                 public function stdout($string)

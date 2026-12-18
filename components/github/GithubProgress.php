@@ -42,7 +42,11 @@ class GithubProgress
 
         $token = trim(file_get_contents($tokenFile));
 
-        $this->client->authenticate($token, null, GithubClient::AUTH_ACCESS_TOKEN);
+        $authMethod = defined(GithubClient::class . '::AUTH_ACCESS_TOKEN')
+            ? GithubClient::AUTH_ACCESS_TOKEN
+            // @phpstan-ignore classConstant.notFound (Fallback for knplabs/github-api 2.x, the constant was removed in 3.x)
+            : GithubClient::AUTH_HTTP_TOKEN;
+        $this->client->authenticate($token, null, $authMethod);
         $githubRepoSet = new GithubRepoSet($repositories, $this->client);
 
         return $githubRepoSet->getData();
