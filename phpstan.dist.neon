@@ -85,22 +85,3 @@ parameters:
 
     ignoreErrors:
         - '#Unsafe usage of new static\(\).#'
-
-        # TODO: remove after updating Yii2 to 2.0.56.
-        -
-            message: '#^Object option "(?:pagination|sort)" for yii\\data\\ActiveDataProvider must be #'
-            identifier: mspirkovYii2.baseObjectInstantiationValidation
-        -
-            message: '#^Object option "sort" for yii\\data\\ArrayDataProvider must be #'
-            identifier: mspirkovYii2.baseObjectInstantiationValidation
-        -
-            message: '#^Behavior option "createdAtAttribute" for yii\\behaviors\\TimestampBehavior must be string, false given\.$#'
-            identifier: mspirkovYii2.componentBehaviorsValidation
-        -
-            message: '#^Behavior option "updatedByAttribute" for yii\\behaviors\\BlameableBehavior must be string, false given\.$#'
-            identifier: mspirkovYii2.componentBehaviorsValidation
-
-        # TODO: remove after updating yii2-httpclient.
-        -
-            message: '#^Object option "transport" for yii\\httpclient\\Client must be #'
-            identifier: mspirkovYii2.baseObjectInstantiationValidation
