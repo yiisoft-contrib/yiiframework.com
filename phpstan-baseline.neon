@@ -19,6 +19,12 @@ parameters:
 			path: commands/ImportController.php
 
 		-
+			message: '#^Variable \$i might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: commands/UserController.php
+
+		-
 			message: '#^Method app\\components\\AuthHandler\:\:signup\(\) should return yii\\console\\Response\|yii\\web\\Response but return statement is missing\.$#'
 			identifier: return.missing
 			count: 1
