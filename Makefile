@@ -38,21 +38,23 @@ download-%: APIDOC_BIN=${VENDOR_DIR}/bin/apidoc
 download-%: LANGUAGES=en $(shell find ${SOURCE_DIR}/docs/ | grep -ioP 'guide-[a-z-]+$$' | cut -c 7-)
 download-%: yii-%
 	mkdir -p ${TARGET_DIR}
-	cd ${SOURCE_DIR}/docs && ln -sf guide guide-en
+	cd ${SOURCE_DIR}/docs && ln -sfn guide guide-en
 	${APIDOC_BIN} api ${SOURCE_DIR}/framework,${SOURCE_DIR}/extensions ${TARGET_DIR}/${DOC_DIR} --interactive=0
-	for l in $(shell echo "${LANGUAGES}" | xargs -n1 | sort -u | xargs) ; do \
-		echo ""  ; \
-		echo "building guide and api package for language $$l..."  ; \
-		test -d ${TARGET_DIR}/${DOC_DIR}-$$l && rm -rf ${TARGET_DIR}/${DOC_DIR}-$$l  ; \
-		test -f ${TARGET_DIR}/${DOC_DIR}-$$l.tar.gz && rm ${TARGET_DIR}/${DOC_DIR}-$$l.tar.gz  ; \
-		test -f ${TARGET_DIR}/${DOC_DIR}-$$l.tar.bz2 && rm ${TARGET_DIR}/${DOC_DIR}-$$l.tar.bz2  ; \
-		cp -ar ${TARGET_DIR}/${DOC_DIR} ${TARGET_DIR}/${DOC_DIR}-$$l  ; \
-		${APIDOC_BIN} guide ${SOURCE_DIR}/docs/guide-$$l ${TARGET_DIR}/${DOC_DIR}-$$l --interactive=0  ; \
-		${APIDOC_BIN} api ${SOURCE_DIR}/framework,${SOURCE_DIR}/extensions ${TARGET_DIR}/${DOC_DIR}-$$l --interactive=0 ; \
-		rm -rf ${TARGET_DIR}/${DOC_DIR}-$$l/cache  ; \
-		(cd ${TARGET_DIR} && tar czf ${DOC_DIR}-$$l.tar.gz ${DOC_DIR}-$$l)  ; \
-		(cd ${TARGET_DIR} && tar cjf ${DOC_DIR}-$$l.tar.bz2 ${DOC_DIR}-$$l)  ; \
-		rm -rf ${TARGET_DIR}/${DOC_DIR}-$$l  ; \
+	set -e; \
+	for lang in $(sort ${LANGUAGES}); do \
+		echo "Building guide and API package for $$lang..."; \
+		package=${DOC_DIR}-$$lang; \
+		output=${TARGET_DIR}/$$package; \
+		rm -rf "$$output"; \
+		cp -ar ${TARGET_DIR}/${DOC_DIR} "$$output"; \
+		${APIDOC_BIN} guide ${SOURCE_DIR}/docs/guide-$$lang "$$output" --interactive=0; \
+		${APIDOC_BIN} api ${SOURCE_DIR}/framework,${SOURCE_DIR}/extensions "$$output" --interactive=0; \
+		rm -rf "$$output/cache"; \
+		tar czf "$$output.tar.gz.tmp" -C ${TARGET_DIR} "$$package"; \
+		tar cjf "$$output.tar.bz2.tmp" -C ${TARGET_DIR} "$$package"; \
+		mv "$$output.tar.gz.tmp" "$$output.tar.gz"; \
+		mv "$$output.tar.bz2.tmp" "$$output.tar.bz2"; \
+		rm -rf "$$output"; \
 	done
 
 
